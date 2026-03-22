@@ -1,0 +1,4 @@
+ZeroForce Bot System
+Copyright (c) 2026 ZeroForce Team
+All rights reserved.
+This software requires a valid license key to use.

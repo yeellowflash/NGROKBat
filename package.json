@@ -1,0 +1,57 @@
+{
+    "name": "zeroforce",
+    "version": "3.1.0",
+    "description": "ZeroForce - Minecraft Bot System",
+    "main": "main.js",
+    "author": "ZeroForce Team",
+    "license": "MIT",
+    "scripts": {
+        "start": "node start.js",
+        "client": "electron .",
+        "build-client": "electron-builder --win nsis portable"
+    },
+    "build": {
+        "appId": "com.zeroforce.client",
+        "productName": "ZeroForce",
+        "copyright": "Copyright © 2024 ZeroForce",
+        "directories": {
+            "output": "dist",
+            "buildResources": "assets"
+        },
+        "files": [
+            "main.js",
+            "assets/**/*",
+            "package.json"
+        ],
+        "win": {
+            "target": [
+                { "target": "nsis", "arch": ["x64"] },
+                { "target": "portable", "arch": ["x64"] }
+            ],
+            "icon": "assets/icon.ico",
+            "artifactName": "ZeroForce-Setup-${version}.${ext}",
+            "publisherName": "ZeroForce",
+            "signingHashAlgorithms": null,
+            "sign": null,
+            "forceCodeSigning": false
+        },
+        "nsis": {
+            "oneClick": false,
+            "perMachine": false,
+            "allowToChangeInstallationDirectory": true,
+            "createDesktopShortcut": true,
+            "createStartMenuShortcut": true,
+            "shortcutName": "ZeroForce",
+            "deleteAppDataOnUninstall": true,
+            "runAfterFinish": true
+        },
+        "portable": {
+            "artifactName": "ZeroForce-Portable-${version}.${ext}"
+        }
+    },
+    "dependencies": {},
+    "devDependencies": {
+        "electron": "^28.1.0",
+        "electron-builder": "^24.9.1"
+    }
+}
